@@ -2621,7 +2621,7 @@
         // 第一階：POS／設備／其他；第二階與第三階的細項可自行增減；第三階含「其他」可自行輸入。
         // 第四階：以各選項的關鍵字（或自行輸入的文字）比對現有教學與排除內容，帶出答案。
         const WIZARD_TREE = [
-          { label: 'POS', icon: 'fa-solid fa-cash-register', children: [
+          { label: 'POS機', icon: 'fa-solid fa-cash-register', children: [
             { label: '菜單', icon: 'fa-solid fa-utensils', children: [
               { label: '後台改了菜單或價格，POS 沒有變更', keywords: '菜單 價格 後台 前台 沒變更 更新 同步' },
               { label: '商品要停售', keywords: '停售 停賣 售完 下架 商品' },
@@ -2656,7 +2656,7 @@
               { label: '其他（自行輸入）', other: true }
             ] }
           ] },
-          { label: '設備', icon: 'fa-solid fa-plug', children: [
+          { label: '周邊設備(出單機、發票機)', icon: 'fa-solid fa-plug', children: [
             { label: '出單機', icon: 'fa-solid fa-print', children: [
               { label: '出單機切不斷紙', keywords: '切不斷 沒切斷 切刀 裁刀' },
               { label: '出單機卡紙', keywords: '卡紙 卡住 紙捲 撕紙' },
@@ -2684,7 +2684,7 @@
               { label: '其他（自行輸入）', other: true }
             ] }
           ] },
-          { label: '其他', icon: 'fa-solid fa-ellipsis', children: [
+          { label: '你訂', icon: 'fa-solid fa-plug', children: [
             { label: '你訂相關', icon: 'fa-solid fa-store', children: [
               { label: '你訂的單刪除不掉', keywords: '你訂 刪除 刪不掉 訂單' },
               { label: '你訂客服如何聯絡', keywords: '你訂 官方 客服 LINE 聯絡' },
@@ -2693,6 +2693,25 @@
               { label: '黑名單與接單模式的差異', keywords: '黑名單 手動接單 自動接單 不接單' },
               { label: '其他（自行輸入）', other: true }
             ] },
+            { label: '客顯', icon: 'fa-solid fa-display', children: [
+              { label: '客顯配對', keywords: '客顯 配對 CDS 配對碼' },
+              { label: '客顯斷線重新配對', keywords: '客顯 斷線 重新配對 配對碼' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '網路與數據機', icon: 'fa-solid fa-wifi', children: [
+              { label: '雲朵亮紅', keywords: '雲朵 亮紅 外網 線上訂單' },
+              { label: '數據機 ALM／ALARM 紅燈', keywords: 'ALM ALARM 數據機 紅燈 中華電信' },
+              { label: '連 Dudoo 5G 會跳掉', keywords: 'Dudoo5G Wi-Fi 跳掉 斷線 Dudoo' },
+              { label: '網路線芯線跑出來', keywords: '網路線 線芯 跑出來 外皮' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '子機與平板', icon: 'fa-solid fa-tablet-screen-button', children: [
+              { label: '如何更換子機', keywords: '更換子機 子機 換機 裝置' },
+              { label: '子機搜不到主機', keywords: '子機 搜不到主機 連線' },
+              { label: '其他（自行輸入）', other: true }
+            ] }
+          ] },
+          { label: '其他', icon: 'fa-solid fa-ellipsis', children: [
             { label: '付款與發票', icon: 'fa-solid fa-receipt', children: [
               { label: '申請串接 LINE Pay', keywords: 'LINE Pay 串接 金鑰 支付別' },
               { label: '申請串接街口支付', keywords: '街口 JKO 串接 支付別' },
