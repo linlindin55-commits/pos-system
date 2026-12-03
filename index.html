@@ -2021,7 +2021,7 @@
             ]
           },
           {
-            id: 2004, category: '異常狀況', title: '站區會漏單怎麼辦？',
+            id: 2004, category: '異常狀況', title: '站區會漏單',
             summary: '出單機透過網路接收訂單，網路不穩時可能造成漏單、延遲出單或無法出單。',
             keywords: '漏單 站區 出單 延遲 無法出單 網路 數據機 分享器 重置網路設定 Dudoo5G',
             images: [],
@@ -2060,7 +2060,7 @@
             ]
           },
           {
-            id: 2006, category: '異常狀況', title: 'POS 機左下角雲朵亮紅怎麼辦？',
+            id: 2006, category: '異常狀況', title: 'POS 機左下角雲朵亮紅',
             summary: '雲朵亮紅代表可能沒有連到外網，會影響線上訂單（UberEats／Foodpanda／你訂）串入 POS。',
             keywords: '雲朵 亮紅 紅色 外網 網路 數據機 分享器 youtube 線上訂單 串單 登出 重新登入',
             images: [],
@@ -2424,7 +2424,7 @@
           },
           {
             common: true,
-            id: 9, category: '肚肚後台與菜單', title: 'POS 機無法更新怎麼辦？',
+            id: 9, category: '肚肚後台與菜單', title: 'POS 機無法更新',
             symptom: 'POS 更新無法完成或沒有成功更新。',
             keywords: 'POS 沒辦法更新 無法更新 更新失敗 登出 登入 基本設定 查看資訊與登出',
             steps: ['點選畫面左側的 **「查看資訊與登出」**，再按下 **「登出」**。', '重新登入 POS 後，再確認是否已完成更新。']
@@ -2461,19 +2461,19 @@
             steps: ['使用**酒精棉片**，或以**棉棒沾酒精**。', '針對出單機的**印字頭與滾軸處**進行清潔。', '清潔後再次列印，確認是否有改善。']
           },
           {
-            id: 15, category: '肚肚後台與菜單', title: '不小心點到員工通行碼怎麼辦？',
+            id: 15, category: '肚肚後台與菜單', title: '不小心點到員工通行碼',
             keywords: '員工通行碼 不小心點到 誤觸 通行碼',
             steps: ['將肚肚 POS **滑掉**再**重新開啟**肚肚 POS 即可。']
           },
           
           {
-            id: 18, category: '小白單與出單機', title: '單台出單機一直無法連線怎麼辦？',
+            id: 18, category: '小白單與出單機', title: '單台出單機一直無法出單',
             symptom: '店內只有其中一台出單機持續無法連線或無法正常出單。',
             keywords: '出單機 無法連線 單台 連線失敗 LOGO 自我檢測頁 IP IP位址 更改',
             steps: [
               '先從 POS 確認該台出單機**能否列印 LOGO 測試**。',
-              '確認出單機的**燈號**，並將設備重新啟動。',
-              '若仍無法連線，請列印出單機的**自我檢測頁**。',
+              '先將設備重新啟動後，再確認可否印出。',
+              '若仍無法出單，請列印出單機的**自我檢測頁**。',
               '查看自我檢測頁上的 **IP 位址是否已更改**。',
               '若 IP 已更改，請依既有的**IP 修正教學**修正。'
             ],
@@ -2532,7 +2532,7 @@
 
         // 使用者指定移入操作教學的 FAQ；保留原始文字、圖片與步驟，轉成教學卡片格式。
         const moveFaqToGuides = new Map([
-          ['POS 機無法更新怎麼辦？', '異常狀況'],
+          ['POS 機無法更新', '異常狀況'],
           ['後台改了菜單/價格，前台 POS 沒變更', 'POS設定'],
           ['外送平台 (UberEats/Foodpanda) 訂單未串進 POS', '異常狀況'],
           ['結帳單小計與總額不一致', '異常狀況'],
@@ -2552,7 +2552,7 @@
           }
           const imgs = (item.images || []).map(img => ({
             src: img.src, caption: img.caption || '',
-            w: item.title === 'POS 機無法更新怎麼辦？' ? 320 : (img.w || 460),
+            w: item.title === 'POS 機無法更新' ? 320 : (img.w || 460),
             tall: img.tall || false
           }));
           const isPosAccountGuide = item.title === 'POS 機帳號密碼要去哪裡查詢？';
@@ -2642,9 +2642,10 @@
               { label: 'POS 更新失敗', keywords: '更新失敗 卡住 要求逾時 更新' },
               { label: '顯示 Beta 過期', keywords: 'beta 過期 更新 app store' },
               { label: '主機與子機版本不一致', keywords: '主機 子機 版本 不一致 較舊' },
+              { label: '如何更換子機', keywords: '更換子機 子機 換機 裝置' },
               { label: '子機搜不到主機', keywords: '子機 搜不到主機 連線 wifi' },
               { label: '其他（自行輸入）', other: true }
-            ] },
+            ] },             
             { label: '關帳與營業日期', icon: 'fa-solid fa-calendar-day', children: [
               { label: '無法關帳', keywords: '無法關帳 不能關帳 關帳' },
               { label: '系統日期與營業日期不同', keywords: '系統日期 營業日期 不同 關帳' },
@@ -2681,11 +2682,7 @@
               { label: '網路線芯線跑出來', keywords: '網路線 線芯 跑出來 外皮' },
               { label: '其他（自行輸入）', other: true }
             ] },
-            { label: '子機與平板', icon: 'fa-solid fa-tablet-screen-button', children: [
-              { label: '如何更換子機', keywords: '更換子機 子機 換機 裝置' },
-              { label: '子機搜不到主機', keywords: '子機 搜不到主機 連線' },
-              { label: '其他（自行輸入）', other: true }
-            ] }
+           
           ] },
           { label: '你訂', icon: 'fa-solid fa-plug', children: [
             { label: '你訂相關', icon: 'fa-solid fa-store', children: [
@@ -2707,12 +2704,7 @@
               { label: '連 Dudoo 5G 會跳掉', keywords: 'Dudoo5G Wi-Fi 跳掉 斷線 Dudoo' },
               { label: '網路線芯線跑出來', keywords: '網路線 線芯 跑出來 外皮' },
               { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: '子機與平板', icon: 'fa-solid fa-tablet-screen-button', children: [
-              { label: '如何更換子機', keywords: '更換子機 子機 換機 裝置' },
-              { label: '子機搜不到主機', keywords: '子機 搜不到主機 連線' },
-              { label: '其他（自行輸入）', other: true }
-            ] }
+            ] },            
           ] },
           { label: '其他', icon: 'fa-solid fa-ellipsis', children: [
             { label: '付款與發票', icon: 'fa-solid fa-receipt', children: [
