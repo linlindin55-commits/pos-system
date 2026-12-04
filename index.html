@@ -462,7 +462,7 @@
         :class="activeTab === 'wizard' ? 'border-violet-700 bg-violet-700 text-white shadow-sm' : 'border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100'"
         class="min-w-0 min-h-[64px] rounded-xl border px-2 py-2.5 transition flex flex-col items-center justify-center gap-1.5 cursor-pointer">
         <i class="fa-solid fa-comments"></i>
-        <span class="nav-primary-label font-bold leading-tight text-center">問答式排除</span>
+        <span class="nav-primary-label font-bold leading-tight text-center">問答式找解答</span>
       </button>
 
       <button type="button" @click="activeTab = 'guide'" :aria-pressed="activeTab === 'guide'"
@@ -544,12 +544,12 @@
       </div>
     </main>
 
-    <!-- 問答式排除：依序選擇狀況（第一～三階），最後以關鍵字帶出現有的教學與排除方式 -->
+    <!-- 問答式找解答：依序選擇狀況（第一～三階），最後以關鍵字帶出現有的教學與排除方式 -->
     <main v-if="activeTab === 'wizard'">
       <section class="rounded-xl border border-violet-200 bg-white p-4 shadow-sm">
         <div class="mb-4 flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <h2 class="text-base font-bold text-slate-900"><i class="fa-solid fa-comments mr-1.5 text-violet-600"></i>問答式排除</h2>
+            <h2 class="text-base font-bold text-slate-900"><i class="fa-solid fa-comments mr-1.5 text-violet-600"></i>問答式找解答</h2>
             <p class="mt-1 text-xs text-slate-500">依序點選遇到的狀況，系統會依關鍵字帶出對應的排除方式。</p>
           </div>
           <button v-if="wizardPicks.length" type="button" @click="wizardReset" class="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>重新開始</button>
@@ -2617,12 +2617,32 @@
           });
         });
 
-        // ===== 問答式排除 =====
+        // ===== 問答式找解答 =====
         // 第一階：POS 系統／設備／網路與連線／發票／你訂／其他。分類原則：屬於設備的放在「設備」，屬於某個系統部分的放在該部分；
         // 同一個細項或解答可在多個類別底下重複出現。第二階與第三階的細項可自行增減；第三階含「其他」可自行輸入。
         // 第四階：以各選項的關鍵字（或自行輸入的文字）比對現有教學與排除內容，帶出答案。
         const WIZARD_TREE = [
-          { label: 'POS 系統', icon: 'fa-solid fa-cash-register', children: [
+           { label: '進單/出單異常', icon: 'fa-solid fa-network-wired', children: [
+            { label: '外網與雲朵', icon: 'fa-solid fa-cloud', children: [
+              { label: 'POS 左下角雲朵亮紅', keywords: '雲朵 亮紅 外網 線上訂單' },
+              { label: '數據機 ALM／ALARM 紅燈', keywords: 'ALM ALARM 數據機 紅燈 中華電信' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: 'Wi-Fi 連線', icon: 'fa-solid fa-wifi', children: [
+              { label: '連 Dudoo 5G 會跳掉', keywords: 'Dudoo5G Wi-Fi 跳掉 斷線 Dudoo' },
+              { label: '子機搜不到主機', keywords: '子機 搜尋不到 搜不到 主機 連線 wifi' },
+              { label: '主機與子機沒有連同一個 Wi-Fi', keywords: '同一個 Wi-Fi 子機 主機 無線網路' },
+              { label: '顧客 Wi-Fi 與 POS 共用同一組', keywords: '顧客 wifi 同一組 共用 流量' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '漏單與出單中斷', icon: 'fa-solid fa-triangle-exclamation', children: [
+              { label: '站區會漏單', keywords: '漏單 站區 延遲 無法出單 網路 數據機' },
+              { label: '出單斷斷續續', keywords: '出單 斷斷續續 間歇性 列印不穩' },
+              { label: '外送平台訂單沒有串進 POS', keywords: '外送 外送平台 ubereats foodpanda 訂單 沒進來' },
+              { label: '其他（自行輸入）', other: true }
+            ] }
+          ] },
+          { label: 'POS 機', icon: 'fa-solid fa-cash-register', children: [
             { label: '菜單與價格', icon: 'fa-solid fa-utensils', children: [
               { label: '後台改了菜單或價格，POS 沒有變更', keywords: '菜單 價格 後台 前台 沒變更 更新 同步' },
               { label: '商品要停售', keywords: '停售 停賣 售完 下架 商品' },
@@ -2668,7 +2688,7 @@
               { label: '其他（自行輸入）', other: true }
             ] }
           ] },
-          { label: '設備（實體機器）', icon: 'fa-solid fa-computer', children: [
+          { label: '週邊設備', icon: 'fa-solid fa-computer', children: [
             { label: '主機', icon: 'fa-solid fa-tablet-screen-button', children: [
               { label: 'POS 無法更新或更新失敗', keywords: '無法更新 沒辦法更新 更新失敗 卡住 要求逾時 登出 登入' },
               { label: '顯示 Beta 過期', keywords: 'beta 過期 更新 app store' },
@@ -2706,45 +2726,6 @@
               { label: '其他（自行輸入）', other: true }
             ] }
           ] },
-          { label: '網路與連線', icon: 'fa-solid fa-network-wired', children: [
-            { label: '外網與雲朵', icon: 'fa-solid fa-cloud', children: [
-              { label: 'POS 左下角雲朵亮紅', keywords: '雲朵 亮紅 外網 線上訂單' },
-              { label: '數據機 ALM／ALARM 紅燈', keywords: 'ALM ALARM 數據機 紅燈 中華電信' },
-              { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: 'Wi-Fi 連線', icon: 'fa-solid fa-wifi', children: [
-              { label: '連 Dudoo 5G 會跳掉', keywords: 'Dudoo5G Wi-Fi 跳掉 斷線 Dudoo' },
-              { label: '子機搜不到主機', keywords: '子機 搜尋不到 搜不到 主機 連線 wifi' },
-              { label: '主機與子機沒有連同一個 Wi-Fi', keywords: '同一個 Wi-Fi 子機 主機 無線網路' },
-              { label: '顧客 Wi-Fi 與 POS 共用同一組', keywords: '顧客 wifi 同一組 共用 流量' },
-              { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: '漏單與出單中斷', icon: 'fa-solid fa-triangle-exclamation', children: [
-              { label: '站區會漏單', keywords: '漏單 站區 延遲 無法出單 網路 數據機' },
-              { label: '出單斷斷續續', keywords: '出單 斷斷續續 間歇性 列印不穩' },
-              { label: '外送平台訂單沒有串進 POS', keywords: '外送 外送平台 ubereats foodpanda 訂單 沒進來' },
-              { label: '其他（自行輸入）', other: true }
-            ] }
-          ] },
-          { label: '發票', icon: 'fa-solid fa-file-invoice', children: [
-            { label: '電子發票字軌與水位', icon: 'fa-solid fa-list-ol', children: [
-              { label: '電子發票字軌不足（常見雙月月底）', keywords: '字軌 不足 雙月 月底 配號' },
-              { label: '電子發票低於水位', keywords: '低於水位 水位 發票 組數' },
-              { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: '作廢發票', icon: 'fa-solid fa-file-circle-xmark', children: [
-              { label: '作廢發票後時段業績沒有增加', keywords: '跨日作廢 作廢 時段業績' },
-              { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: '發票毀損', icon: 'fa-solid fa-file-circle-exclamation', children: [
-              { label: '發票毀損，需要重新開立', keywords: '發票 毀損 重新開立 發票號碼' },
-              { label: '其他（自行輸入）', other: true }
-            ] },
-            { label: '結帳金額', icon: 'fa-solid fa-calculator', children: [
-              { label: '結帳單小計與總額不一致', keywords: '結帳單 小計 總額 金額不一致 新商品 上架' },
-              { label: '其他（自行輸入）', other: true }
-            ] }
-          ] },
           { label: '你訂', icon: 'fa-solid fa-plug', children: [
             { label: '你訂相關', icon: 'fa-solid fa-store', children: [
               { label: '你訂的單刪除不掉', keywords: '你訂 刪除 刪不掉 訂單' },
@@ -2763,6 +2744,27 @@
               { label: '其他（自行輸入）', other: true }
             ] }
           ] },
+         
+          { label: '發票相關', icon: 'fa-solid fa-file-invoice', children: [
+            { label: '電子發票字軌與水位', icon: 'fa-solid fa-list-ol', children: [
+              { label: '電子發票字軌不足（常見雙月月底）', keywords: '字軌 不足 雙月 月底 配號' },
+              { label: '電子發票低於水位', keywords: '低於水位 水位 發票 組數' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '作廢發票', icon: 'fa-solid fa-file-circle-xmark', children: [
+              { label: '作廢發票後時段業績沒有增加', keywords: '跨日作廢 作廢 時段業績' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '發票毀損', icon: 'fa-solid fa-file-circle-exclamation', children: [
+              { label: '發票毀損，需要重新開立', keywords: '發票 毀損 重新開立 發票號碼' },
+              { label: '其他（自行輸入）', other: true }
+            ] },
+            { label: '結帳金額', icon: 'fa-solid fa-calculator', children: [
+              { label: '結帳單小計與總額不一致', keywords: '結帳單 小計 總額 金額不一致 新商品 上架' },
+              { label: '其他（自行輸入）', other: true }
+            ] }
+          ] },
+          
           { label: '其他', icon: 'fa-solid fa-ellipsis', children: [
             { label: '開店前與日常知識', icon: 'fa-solid fa-lightbulb', children: [
               { label: '開店前要檢查什麼', keywords: '開店 前置檢查 試印 電源 紙張' },
